@@ -1,0 +1,1185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOODIE HUB | Online Food Delivery</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+:root{
+    --orange:#ff5722;
+    --red:#e63927;
+    --dark:#242424;
+    --light:#fff8f4;
+}
+
+body{
+    background:#fff;
+    color:var(--dark);
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+button{
+    cursor:pointer;
+    border:none;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+/* NAVBAR */
+
+header{
+    background:white;
+    box-shadow:0 2px 15px rgba(0,0,0,.07);
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.navbar{
+    height:75px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:27px;
+    font-weight:800;
+    color:var(--orange);
+}
+
+.logo span{
+    color:#252525;
+}
+
+.nav-links{
+    display:flex;
+    gap:27px;
+    align-items:center;
+    list-style:none;
+}
+
+.nav-links a{
+    font-size:14px;
+    font-weight:500;
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--orange);
+}
+
+.nav-buttons{
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.login-btn,.primary-btn{
+    background:var(--orange);
+    color:white;
+    padding:11px 23px;
+    border-radius:7px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.login-btn:hover,.primary-btn:hover{
+    background:#d94318;
+    transform:translateY(-3px);
+}
+
+.cart{
+    font-size:21px;
+    color:var(--orange);
+}
+
+/* HERO */
+
+.hero{
+    background:linear-gradient(90deg,rgba(20,15,12,.88),rgba(20,15,12,.25)),
+    url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600') center/cover;
+    min-height:570px;
+    display:flex;
+    align-items:center;
+    color:white;
+}
+
+.hero-content{
+    max-width:650px;
+}
+
+.hero h1{
+    font-size:52px;
+    line-height:1.25;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#ff7043;
+}
+
+.hero p{
+    font-size:16px;
+    margin-bottom:30px;
+    color:#eee;
+}
+
+.search-box{
+    background:white;
+    padding:8px;
+    border-radius:8px;
+    display:flex;
+    max-width:530px;
+    margin-bottom:25px;
+}
+
+.search-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    padding:12px;
+    min-width:0;
+    font-size:14px;
+}
+
+.search-box button{
+    background:var(--orange);
+    color:white;
+    padding:12px 20px;
+    border-radius:6px;
+    font-weight:600;
+}
+
+/* SECTION COMMON */
+
+section{
+    padding:75px 0;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.section-title h2{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.section-title span{
+    color:var(--orange);
+}
+
+.section-title p{
+    color:#777;
+    font-size:14px;
+}
+
+/* CATEGORIES */
+
+.categories{
+    background:var(--light);
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:20px;
+}
+
+.category-card{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 4px 15px rgba(0,0,0,.05);
+    transition:.3s;
+}
+
+.category-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+}
+
+.category-card img{
+    width:100%;
+    height:115px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:12px;
+}
+
+.category-card h3{
+    font-size:15px;
+}
+
+/* FOOD ITEMS */
+
+.food-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.food-card{
+    border-radius:13px;
+    overflow:hidden;
+    background:white;
+    box-shadow:0 4px 18px rgba(0,0,0,.09);
+    transition:.3s;
+}
+
+.food-card:hover{
+    transform:translateY(-7px);
+    box-shadow:0 10px 25px rgba(0,0,0,.14);
+}
+
+.food-card img{
+    width:100%;
+    height:190px;
+    object-fit:cover;
+}
+
+.food-info{
+    padding:17px;
+}
+
+.food-info h3{
+    font-size:17px;
+    margin-bottom:7px;
+}
+
+.food-info p{
+    font-size:12px;
+    color:#777;
+    margin-bottom:12px;
+    min-height:35px;
+}
+
+.rating{
+    color:#ffad00;
+    font-size:13px;
+    margin-bottom:12px;
+}
+
+.food-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.price{
+    font-size:19px;
+    font-weight:700;
+    color:var(--orange);
+}
+
+.add-btn{
+    background:var(--orange);
+    color:white;
+    padding:9px 13px;
+    border-radius:6px;
+    font-size:12px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.add-btn:hover{
+    background:#d94318;
+}
+
+/* OFFERS */
+
+.offer{
+    background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.3)),
+    url('https://images.unsplash.com/photo-1513104890138-7c749659a591?w=1500') center/cover;
+    color:white;
+    padding:85px 0;
+}
+
+.offer-content{
+    max-width:600px;
+}
+
+.offer h2{
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.offer h2 span{
+    color:#ff7043;
+}
+
+.offer p{
+    margin-bottom:15px;
+}
+
+.coupon{
+    display:inline-block;
+    background:white;
+    color:var(--orange);
+    padding:10px 20px;
+    border:2px dashed var(--orange);
+    font-weight:700;
+    margin-bottom:25px;
+    border-radius:5px;
+}
+
+/* RESTAURANTS */
+
+.restaurant-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.restaurant-card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 4px 18px rgba(0,0,0,.09);
+    transition:.3s;
+}
+
+.restaurant-card:hover{
+    transform:translateY(-7px);
+}
+
+.restaurant-card img{
+    width:100%;
+    height:210px;
+    object-fit:cover;
+}
+
+.restaurant-info{
+    padding:18px;
+}
+
+.restaurant-info h3{
+    margin-bottom:8px;
+}
+
+.restaurant-info p{
+    font-size:13px;
+    color:#777;
+    margin-bottom:10px;
+}
+
+.restaurant-details{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+}
+
+.restaurant-details .rating{
+    margin:0;
+}
+
+/* WHY US */
+
+.why-us{
+    background:var(--light);
+}
+
+.features-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+}
+
+.feature{
+    background:white;
+    text-align:center;
+    padding:30px 18px;
+    border-radius:12px;
+    box-shadow:0 3px 15px rgba(0,0,0,.05);
+    transition:.3s;
+}
+
+.feature:hover{
+    transform:translateY(-7px);
+}
+
+.feature i{
+    font-size:35px;
+    color:var(--orange);
+    margin-bottom:17px;
+}
+
+.feature h3{
+    margin-bottom:10px;
+    font-size:17px;
+}
+
+.feature p{
+    font-size:13px;
+    color:#777;
+}
+
+/* REVIEWS */
+
+.review-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.review-card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 4px 18px rgba(0,0,0,.08);
+}
+
+.customer{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    margin-bottom:15px;
+}
+
+.customer img{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.customer h3{
+    font-size:16px;
+}
+
+.review-card p{
+    font-size:13px;
+    color:#777;
+    line-height:1.8;
+}
+
+/* NEWSLETTER */
+
+.newsletter{
+    background:var(--orange);
+    text-align:center;
+    color:white;
+}
+
+.newsletter h2{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.newsletter p{
+    margin-bottom:25px;
+    font-size:14px;
+}
+
+.newsletter form{
+    display:flex;
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:6px;
+    border-radius:7px;
+}
+
+.newsletter input{
+    flex:1;
+    border:none;
+    outline:none;
+    padding:12px;
+    min-width:0;
+}
+
+.newsletter button{
+    background:#252525;
+    color:white;
+    padding:12px 20px;
+    border-radius:5px;
+}
+
+/* FOOTER */
+
+footer{
+    background:#202020;
+    color:white;
+    padding:55px 0 20px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1.5fr;
+    gap:35px;
+    margin-bottom:35px;
+}
+
+.footer-about p{
+    color:#aaa;
+    font-size:13px;
+    line-height:1.8;
+    margin-top:15px;
+}
+
+footer h3{
+    margin-bottom:18px;
+    font-size:17px;
+}
+
+footer ul{
+    list-style:none;
+}
+
+footer li{
+    margin-bottom:12px;
+    color:#aaa;
+    font-size:13px;
+}
+
+footer li a:hover{
+    color:var(--orange);
+}
+
+.social-icons{
+    display:flex;
+    gap:12px;
+    margin-top:18px;
+}
+
+.social-icons a{
+    background:#333;
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:.3s;
+}
+
+.social-icons a:hover{
+    background:var(--orange);
+}
+
+.copyright{
+    text-align:center;
+    border-top:1px solid #444;
+    padding-top:20px;
+    font-size:12px;
+    color:#aaa;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px){
+
+    .nav-links{
+        gap:12px;
+    }
+
+    .category-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+
+    .food-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .features-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:750px){
+
+    .navbar{
+        height:auto;
+        padding:15px 0;
+        flex-wrap:wrap;
+        gap:12px;
+    }
+
+    .nav-links{
+        order:3;
+        width:100%;
+        justify-content:center;
+        flex-wrap:wrap;
+        gap:15px;
+    }
+
+    .nav-links a{
+        font-size:12px;
+    }
+
+    .logo{
+        font-size:23px;
+    }
+
+    .login-btn{
+        padding:8px 14px;
+        font-size:12px;
+    }
+
+    .hero{
+        min-height:480px;
+        background-position:center;
+    }
+
+    .hero h1{
+        font-size:36px;
+    }
+
+    .hero p{
+        font-size:14px;
+    }
+
+    section{
+        padding:55px 0;
+    }
+
+    .section-title h2{
+        font-size:27px;
+    }
+
+    .restaurant-grid,.review-grid{
+        grid-template-columns:1fr;
+    }
+
+    .footer-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .offer h2{
+        font-size:32px;
+    }
+}
+
+@media(max-width:480px){
+
+    .container{
+        width:92%;
+    }
+
+    .hero h1{
+        font-size:30px;
+    }
+
+    .category-grid{
+        grid-template-columns:repeat(2,1fr);
+        gap:12px;
+    }
+
+    .category-card img{
+        height:100px;
+    }
+
+    .food-grid{
+        grid-template-columns:1fr;
+    }
+
+    .food-card img{
+        height:220px;
+    }
+
+    .features-grid{
+        grid-template-columns:1fr;
+    }
+
+    .search-box{
+        flex-direction:column;
+        gap:7px;
+    }
+
+    .search-box button{
+        width:100%;
+    }
+
+    .newsletter form{
+        flex-direction:column;
+        gap:8px;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+
+    .nav-buttons{
+        gap:10px;
+    }
+
+    .offer h2{
+        font-size:28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<div class="container navbar">
+
+<a href="#home" class="logo">FOODIE <span>HUB.</span></a>
+
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#menu">Menu</a></li>
+<li><a href="#restaurants">Restaurants</a></li>
+<li><a href="#about">About Us</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<div class="nav-buttons">
+<a href="#contact" class="login-btn">Login</a>
+<a href="#menu" class="cart"><i class="fas fa-shopping-cart"></i></a>
+</div>
+
+</div>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+<div class="container">
+<div class="hero-content">
+
+<h1>Delicious Food Delivered To Your <span>Doorstep!</span></h1>
+
+<p>Order your favourite meals anytime, anywhere. Fresh food, amazing taste and fast delivery!</p>
+
+<form class="search-box" action="#menu">
+<input type="search" placeholder="Search for food or restaurants" aria-label="Search food">
+<button type="submit"><i class="fas fa-search"></i> Search</button>
+</form>
+
+<a href="#menu" class="primary-btn">Order Now <i class="fas fa-arrow-right"></i></a>
+
+</div>
+</div>
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="categories">
+<div class="container">
+
+<div class="section-title">
+<h2>Explore Food <span>Categories</span></h2>
+<p>Choose your favourite food category</p>
+</div>
+
+<div class="category-grid">
+
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400" alt="Pizza">
+<h3>Pizza 🍕</h3>
+</div>
+
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400" alt="Burger">
+<h3>Burgers 🍔</h3>
+</div>
+
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1563379091339-03246963d51a?w=400" alt="Biryani">
+<h3>Biryani 🍛</h3>
+</div>
+
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=400" alt="Chinese">
+<h3>Chinese 🍜</h3>
+</div>
+
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400" alt="Dessert">
+<h3>Desserts 🍰</h3>
+</div>
+
+<div class="category-card">
+<img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400" alt="Beverages">
+<h3>Beverages 🥤</h3>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- POPULAR FOOD -->
+
+<section id="menu">
+<div class="container">
+
+<div class="section-title">
+<h2>Our Popular <span>Food Items</span></h2>
+<p>Enjoy delicious meals prepared with love</p>
+</div>
+
+<div class="food-grid">
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1563379091339-03246963d51a?w=600" alt="Chicken Biryani">
+<div class="food-info">
+<h3>Chicken Biryani</h3>
+<p>Traditional aromatic biryani with tender chicken.</p>
+<div class="rating">★★★★★ (4.8)</div>
+<div class="food-bottom">
+<span class="price">₹199</span>
+<button class="add-btn">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600" alt="Veg Pizza">
+<div class="food-info">
+<h3>Veg Pizza</h3>
+<p>Delicious cheesy pizza with fresh vegetables.</p>
+<div class="rating">★★★★★ (4.7)</div>
+<div class="food-bottom">
+<span class="price">₹249</span>
+<button class="add-btn">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Cheese Burger">
+<div class="food-info">
+<h3>Cheese Burger</h3>
+<p>Juicy burger loaded with cheese and vegetables.</p>
+<div class="rating">★★★★☆ (4.5)</div>
+<div class="food-bottom">
+<span class="price">₹149</span>
+<button class="add-btn">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600" alt="Paneer Butter Masala">
+<div class="food-info">
+<h3>Paneer Butter Masala</h3>
+<p>Soft paneer in a rich and creamy tomato gravy.</p>
+<div class="rating">★★★★★ (4.9)</div>
+<div class="food-bottom">
+<span class="price">₹179</span>
+<button class="add-btn">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=600" alt="Chicken Fried Rice">
+<div class="food-info">
+<h3>Chicken Fried Rice</h3>
+<p>Delicious fried rice with chicken and vegetables.</p>
+<div class="rating">★★★★☆ (4.6)</div>
+<div class="food-bottom">
+<span class="price">₹189</span>
+<button class="add-btn">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600" alt="Chocolate Cake">
+<div class="food-info">
+<h3>Chocolate Cake</h3>
+<p>Soft and rich chocolate cake for sweet cravings.</p>
+<div class="rating">★★★★★ (4.9)</div>
+<div class="food-bottom">
+<span class="price">₹129</span>
+<button class="add-btn">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600" alt="Masala Dosa">
+<div class="food-info">
+<h3>Masala Dosa</h3>
+<p>Crispy dosa served with chutney and sambar.</p>
+<div class="rating">★★★★☆ (4.7)</div>
+<div class="food-bottom">
+<span class="price">₹99</span>
+<button class="add-btn">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600" alt="French Fries">
+<div class="food-info">
+<h3>French Fries</h3>
+<p>Crispy golden potato fries with seasoning.</p>
+<div class="rating">★★★★☆ (4.5)</div>
+<div class="food-bottom">
+<span class="price">₹89</span>
+<button class="add-btn">Add to Cart</button>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SPECIAL OFFERS -->
+
+<section class="offer">
+<div class="container">
+<div class="offer-content">
+
+<h2>Get <span>30% OFF</span> on Your First Order!</h2>
+<p>Enjoy your favourite food at amazing prices. Don't miss this special offer!</p>
+
+<div class="coupon">COUPON CODE: FOOD30</div>
+<br><br>
+
+<a href="#menu" class="primary-btn">Order Now <i class="fas fa-arrow-right"></i></a>
+
+</div>
+</div>
+</section>
+
+<!-- RESTAURANTS -->
+
+<section id="restaurants">
+<div class="container">
+
+<div class="section-title">
+<h2>Featured <span>Restaurants</span></h2>
+<p>Discover the best restaurants around you</p>
+</div>
+
+<div class="restaurant-grid">
+
+<div class="restaurant-card">
+<img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=700" alt="Spice Garden">
+<div class="restaurant-info">
+<h3>Spice Garden</h3>
+<p>Indian • Biryani • North Indian</p>
+<div class="restaurant-details">
+<span class="rating">★ 4.8</span>
+<span>25-35 min</span>
+</div>
+</div>
+</div>
+
+<div class="restaurant-card">
+<img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=700" alt="Pizza Palace">
+<div class="restaurant-info">
+<h3>Pizza Palace</h3>
+<p>Italian • Pizza • Fast Food</p>
+<div class="restaurant-details">
+<span class="rating">★ 4.6</span>
+<span>20-30 min</span>
+</div>
+</div>
+</div>
+
+<div class="restaurant-card">
+<img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=700" alt="Food Street">
+<div class="restaurant-info">
+<h3>Food Street</h3>
+<p>Chinese • Burgers • Snacks</p>
+<div class="restaurant-details">
+<span class="rating">★ 4.7</span>
+<span>30-40 min</span>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- WHY CHOOSE US -->
+
+<section class="why-us" id="about">
+<div class="container">
+
+<div class="section-title">
+<h2>Why Choose <span>FOODIE HUB?</span></h2>
+<p>We make your food ordering experience special</p>
+</div>
+
+<div class="features-grid">
+
+<div class="feature">
+<i class="fas fa-motorcycle"></i>
+<h3>Fast Delivery</h3>
+<p>Get your favourite meals delivered quickly to your doorstep.</p>
+</div>
+
+<div class="feature">
+<i class="fas fa-leaf"></i>
+<h3>Fresh Food</h3>
+<p>Enjoy fresh ingredients and delicious meals every time.</p>
+</div>
+
+<div class="feature">
+<i class="fas fa-tags"></i>
+<h3>Affordable Prices</h3>
+<p>Enjoy tasty food at prices that fit your budget.</p>
+</div>
+
+<div class="feature">
+<i class="fas fa-mobile-alt"></i>
+<h3>Easy Ordering</h3>
+<p>Find and explore your favourite dishes with ease.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CUSTOMER REVIEWS -->
+
+<section>
+<div class="container">
+
+<div class="section-title">
+<h2>What Our <span>Customers Say</span></h2>
+<p>Our customers love their FOODIE HUB experience</p>
+</div>
+
+<div class="review-grid">
+
+<div class="review-card">
+<div class="customer">
+<img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Priya">
+<div>
+<h3>Priya Sharma</h3>
+<div class="rating">★★★★★</div>
+</div>
+</div>
+<p>"Amazing food quality and quick delivery! The biryani was delicious. I will definitely order again."</p>
+</div>
+
+<div class="review-card">
+<div class="customer">
+<img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Rahul">
+<div>
+<h3>Rahul Kumar</h3>
+<div class="rating">★★★★★</div>
+</div>
+</div>
+<p>"Very easy to use website with great food options. The prices are affordable and service is excellent."</p>
+</div>
+
+<div class="review-card">
+<div class="customer">
+<img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Ananya">
+<div>
+<h3>Ananya Reddy</h3>
+<div class="rating">★★★★★</div>
+</div>
+</div>
+<p>"I love ordering from FOODIE HUB. Fresh food, tasty meals and a wonderful experience every time!"</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- NEWSLETTER -->
+
+<section class="newsletter">
+<div class="container">
+
+<h2>Stay Updated!</h2>
+<p>Subscribe to receive exciting offers, discounts and food updates.</p>
+
+<form action="#" method="get">
+<input type="email" placeholder="Enter your email address" aria-label="Email address" required>
+<button type="submit">Subscribe</button>
+</form>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+<div class="container">
+
+<div class="footer-grid">
+
+<div class="footer-about">
+<a href="#home" class="logo">FOODIE <span style="color:white">HUB.</span></a>
+<p>Your favourite food delivery destination. We bring delicious meals from the best restaurants directly to your doorstep.</p>
+
+<div class="social-icons">
+<a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+<a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+<a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+<a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+</div>
+</div>
+
+<div>
+<h3>Quick Links</h3>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#menu">Our Menu</a></li>
+<li><a href="#restaurants">Restaurants</a></li>
+<li><a href="#about">About Us</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+
+<div>
+<h3>Our Services</h3>
+<ul>
+<li>Food Delivery</li>
+<li>Online Ordering</li>
+<li>Special Offers</li>
+<li>Restaurant Partners</li>
+<li>Customer Support</li>
+</ul>
+</div>
+
+<div>
+<h3>Contact Us</h3>
+<ul>
+<li><i class="fas fa-map-marker-alt"></i> Hyderabad, India</li>
+<li><i class="fas fa-phone"></i> +91 98765 43210</li>
+<li><i class="fas fa-envelope"></i> support@foodiehub.com</li>
+</ul>
+</div>
+
+</div>
+
+<div class="copyright">
+<p>© 2026 FOODIE HUB. All Rights Reserved. | Designed with ❤️ for Food Lovers.</p>
+</div>
+
+</div>
+</footer>
+
+</body>
+</html>
